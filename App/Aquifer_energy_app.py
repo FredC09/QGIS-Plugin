@@ -148,7 +148,7 @@ def generate_report():
             from layers.Layers import Layers
 
             output_file = Path({str(output_path)!r})
-            print("Starting report generation", flush=True)
+            
             Layers(None).run(
                 coordinates=({longitude!r}, {latitude!r}),
                 output_path=str(output_file),

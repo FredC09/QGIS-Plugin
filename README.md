@@ -30,6 +30,12 @@ The plugin operates within QGIS, allowing users to select a borehole location di
 - GeoPackage (GPKG)
 - Web Map Service (WMS)
 
+## App
+
+The plugin can also be run in the background through a Python application built using Tkinter. 
+
+![Borehole Report Generator App Demo](images/app_demo.gif)
+
 ## Notes
 
 This plugin is fully functional but remains under active development, with further improvements ongoing.

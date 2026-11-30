@@ -8,7 +8,8 @@ def connect_database():
         host="localhost",
         user="root",
         password="",
-        database="account_system"
+        database="account_system",
+        use_pure=True
     )
 
     return connection

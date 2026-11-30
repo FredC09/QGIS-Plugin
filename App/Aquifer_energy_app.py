@@ -136,11 +136,11 @@ def generate_report():
         from pathlib import Path
         from qgis.core import QgsApplication, QgsProject
 
-        app = QgsApplication([], False) # Initialize QGIS application
-        app.initQgis()
+        app = QgsApplication([], False) # Initialise QGIS application
+        app.initQgis() # Initialise QGIS resources
 
         try:
-            project = QgsProject.instance()
+            project = QgsProject.instance() # Load the QGIS project
             if not project.read({str(project_path)!r}):
                 raise RuntimeError("QGIS could not open the project.")
 
@@ -155,7 +155,7 @@ def generate_report():
             )
 
             if not output_file.is_file():
-                raise RuntimeError("Report was not created at: " + str(output_file))
+                raise RuntimeError("Report was not created")
 
             print("Report created: " + str(output_file), flush=True)
         finally:
@@ -174,6 +174,7 @@ def generate_report():
         # check QGIS output for errors
         result = subprocess.run(
             [str(qgis_python), "-c", qgis_command],
+            creationflags=subprocess.CREATE_NO_WINDOW, # Hide the QGIS console window
             capture_output=True,
             text=True,
             timeout=600, # 10 minutes

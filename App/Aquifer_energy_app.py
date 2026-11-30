@@ -206,7 +206,10 @@ def generate_report():
 
 
 window = Tk()
-window.title("Aquifer Energy") 
+window.title("Aquifer Energy")
+
+icon = PhotoImage(file="images/logo.png") # Load the icon image
+window.iconphoto(True, icon) # Set the window icon
 
 frame1 = Frame(window) # Create a frame to hold the widgets
 frame1.pack()

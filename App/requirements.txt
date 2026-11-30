@@ -1,0 +1,2 @@
+mysql-connector-python
+argon2-cffi
